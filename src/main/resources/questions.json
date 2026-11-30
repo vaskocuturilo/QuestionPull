@@ -1,5 +1,14 @@
 [
   {
+    "title": "Find the Pivot Integer",
+    "body": "Given a positive integer n, find the pivot integer x such that:\n\nThe sum of all elements between 1 and x inclusively equals the sum of all elements between x and n inclusively.\nReturn the pivot integer x. If no such integer exists, return -1. It is guaranteed that there will be at most one pivot index for the given input.",
+    "example": "Example 1:\n\nInput: n = 8\nOutput: 6\nExplanation: 6 is the pivot integer since: 1 + 2 + 3 + 4 + 5 + 6 = 6 + 7 + 8 = 21.\nExample 2:\n\nInput: n = 1\nOutput: 1\nExplanation: 1 is the pivot integer since: 1 = 1.\nExample 3:\n\nInput: n = 4\nOutput: -1\nExplanation: It can be proved that no such integer exist.",
+    "level": "easy",
+    "solution": {
+      "content": "func pivotInteger(n int) int {\n\ttotal := n * (n + 1) / 2\n\tx := int(math.Sqrt(float64(total)))\n\n\tif x*x == total {\n\t\treturn x\n\t}\n\treturn -1\n}"
+    }
+  },
+  {
     "title": "Day of the Year",
     "body": "Given a string date representing a Gregorian calendar date formatted as YYYY-MM-DD, return the day number of the year.\n\n",
     "example": "Example 1:\n\nInput: date = \"2019-01-09\"\nOutput: 9\nExplanation: Given date is the 9th day of the year in 2019.\nExample 2:\n\nInput: date = \"2019-02-10\"\nOutput: 41",
