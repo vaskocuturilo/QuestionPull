@@ -1,5 +1,14 @@
 [
   {
+    "title": "Power of Three",
+    "body": "Given an integer n, return true if it is a power of three. Otherwise, return false.\n\nAn integer n is a power of three, if there exists an integer x such that n == 3x.",
+    "example": "Example 1:\n\nInput: n = 27\nOutput: true\nExplanation: 27 = 33\nExample 2:\n\nInput: n = 0\nOutput: false\nExplanation: There is no x where 3x = 0.\nExample 3:\n\nInput: n = -1\nOutput: false\nExplanation: There is no x where 3x = (-1).",
+    "level": "easy",
+    "solution": {
+      "content": "const value = 1162261467\n\nfunc isPowerOfThree(n int) bool {\n\tif n <= 0 {\n\t\treturn false\n\t}\n\tif value%n == 0 {\n\t\treturn true\n\t}\n\treturn false\n}"
+    }
+  },
+  {
     "title": "Find the Pivot Integer",
     "body": "Given a positive integer n, find the pivot integer x such that:\n\nThe sum of all elements between 1 and x inclusively equals the sum of all elements between x and n inclusively.\nReturn the pivot integer x. If no such integer exists, return -1. It is guaranteed that there will be at most one pivot index for the given input.",
     "example": "Example 1:\n\nInput: n = 8\nOutput: 6\nExplanation: 6 is the pivot integer since: 1 + 2 + 3 + 4 + 5 + 6 = 6 + 7 + 8 = 21.\nExample 2:\n\nInput: n = 1\nOutput: 1\nExplanation: 1 is the pivot integer since: 1 = 1.\nExample 3:\n\nInput: n = 4\nOutput: -1\nExplanation: It can be proved that no such integer exist.",
