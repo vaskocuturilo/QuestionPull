@@ -1,5 +1,14 @@
 [
   {
+    "title": "Convert a Number to Hexadecimal",
+    "body": "Given a 32-bit integer num, return a string representing its hexadecimal representation. For negative integers, two’s complement method is used.\n\nAll the letters in the answer string should be lowercase characters, and there should not be any leading zeros in the answer except for the zero itself.\n\nNote: You are not allowed to use any built-in library method to directly solve this problem.",
+    "example": "Example 1:\n\nInput: num = 26\nOutput: \"1a\"\nExample 2:\n\nInput: num = -1\nOutput: \"ffffffff\"\n",
+    "level": "easy",
+    "solution": {
+      "content": "func toHex(num int) string {\n\tif num == 0 {\n\t\treturn \"0\"\n\t}\n\tsb := &strings.Builder{}\n\tfor i := 7; i >= 0; i-- {\n\t\tx := num >> (4 * i) & 0xf\n\t\tif x > 0 || sb.Len() > 0 {\n\t\t\tvar c byte\n\t\t\tif x < 10 {\n\t\t\t\tc = '0' + byte(x)\n\t\t\t} else {\n\t\t\t\tc = 'a' + byte(x-10)\n\t\t\t}\n\t\t\tsb.WriteByte(c)\n\t\t}\n\t}\n\treturn sb.String()\n}"
+    }
+  },
+  {
     "title": "Power of Three",
     "body": "Given an integer n, return true if it is a power of three. Otherwise, return false.\n\nAn integer n is a power of three, if there exists an integer x such that n == 3x.",
     "example": "Example 1:\n\nInput: n = 27\nOutput: true\nExplanation: 27 = 33\nExample 2:\n\nInput: n = 0\nOutput: false\nExplanation: There is no x where 3x = 0.\nExample 3:\n\nInput: n = -1\nOutput: false\nExplanation: There is no x where 3x = (-1).",
