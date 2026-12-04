@@ -1,5 +1,14 @@
 [
   {
+    "title": "Self Dividing Numbers",
+    "body": "A self-dividing number is a number that is divisible by every digit it contains.\n\nFor example, 128 is a self-dividing number because 128 % 1 == 0, 128 % 2 == 0, and 128 % 8 == 0.\nA self-dividing number is not allowed to contain the digit zero.\n\nGiven two integers left and right, return a list of all the self-dividing numbers in the range [left, right] (both inclusive).",
+    "example": "Example 1:\n\nInput: left = 1, right = 22\nOutput: [1,2,3,4,5,6,7,8,9,11,12,15,22]\nExample 2:\n\nInput: left = 47, right = 85\nOutput: [48,55,66,77]",
+    "level": "easy",
+    "solution": {
+      "content": "func selfDividingNumbers(left int, right int) (ans []int) {\n\tcheck := func(x int) bool {\n\t\tfor y := x; y > 0; y /= 10 {\n\t\t\tif y%10 == 0 || x%(y%10) != 0 {\n\t\t\t\treturn false\n\t\t\t}\n\t\t}\n\t\treturn true\n\t}\n\tfor x := left; x <= right; x++ {\n\t\tif check(x) {\n\t\t\tans = append(ans, x)\n\t\t}\n\t}\n\treturn\n}"
+    }
+  },
+  {
     "title": "Convert a Number to Hexadecimal",
     "body": "Given a 32-bit integer num, return a string representing its hexadecimal representation. For negative integers, two’s complement method is used.\n\nAll the letters in the answer string should be lowercase characters, and there should not be any leading zeros in the answer except for the zero itself.\n\nNote: You are not allowed to use any built-in library method to directly solve this problem.",
     "example": "Example 1:\n\nInput: num = 26\nOutput: \"1a\"\nExample 2:\n\nInput: num = -1\nOutput: \"ffffffff\"\n",
