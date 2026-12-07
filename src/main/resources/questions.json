@@ -1,5 +1,14 @@
 [
   {
+    "title": "N-th Tribonacci Number",
+    "body": "The Tribonacci sequence Tn is defined as follows: \n\nT0 = 0, T1 = 1, T2 = 1, and Tn+3 = Tn + Tn+1 + Tn+2 for n >= 0.\n\nGiven n, return the value of Tn.",
+    "example": "Example 1:\n\nInput: n = 4\nOutput: 4\nExplanation:\nT_3 = 0 + 1 + 1 = 2\nT_4 = 1 + 1 + 2 = 4\nExample 2:\n\nInput: n = 25\nOutput: 1389537",
+    "level": "easy",
+    "solution": {
+      "content": "func tribonacci(n int) int {\n\tif n == 0 {\n\t\treturn 0\n\t}\n\n\tif n <= 2 {\n\t\treturn 1\n\t}\n\n\tx, y, z := 0, 1, 1\n\n\tfor i := 3; i < n+1; i++ {\n\t\tx, y, z = y, z, x+y+z\n\t}\n\treturn z\n}"
+    }
+  },
+  {
     "title": "Self Dividing Numbers",
     "body": "A self-dividing number is a number that is divisible by every digit it contains.\n\nFor example, 128 is a self-dividing number because 128 % 1 == 0, 128 % 2 == 0, and 128 % 8 == 0.\nA self-dividing number is not allowed to contain the digit zero.\n\nGiven two integers left and right, return a list of all the self-dividing numbers in the range [left, right] (both inclusive).",
     "example": "Example 1:\n\nInput: left = 1, right = 22\nOutput: [1,2,3,4,5,6,7,8,9,11,12,15,22]\nExample 2:\n\nInput: left = 47, right = 85\nOutput: [48,55,66,77]",
