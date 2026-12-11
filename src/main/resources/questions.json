@@ -4132,5 +4132,14 @@
     "solution": {
       "content": "class Solution {\n    private Integer[][][] result;\n    private int[] prices;\n    private int length;\n\n   public int maxProfit(int k, int[] prices) {\n        length = prices.length;\n        this.prices = prices;\n\n        result = new Integer[length][k + 1][2];\n\n        return dfs(0, k, 0);\n    }\n\n    private int dfs(int day, int transactionLeft, int holding) {\n        if (day >= length) {\n            return 0;\n        }\n\n        if (result[day][transactionLeft][holding] != null) {\n            return result[day][transactionLeft][holding];\n        }\n\n        int maxProfit = dfs(day + 1, transactionLeft, holding);\n\n        if (holding == 1) {\n            maxProfit = Math.max(maxProfit, prices[day] + dfs(day + 1, transactionLeft, 0));\n        } else if (transactionLeft > 0) {\n            maxProfit = Math.max(maxProfit, -prices[day] + dfs(day + 1, transactionLeft - 1, 1));\n        }\n\n        return result[day][transactionLeft][holding] = maxProfit;\n    }\n}"
     }
+  },
+  {
+    "title": "Shortest Palindrome",
+    "body": "You are given a string s. You can convert s to a palindrome by adding characters in front of it.\n\nReturn the shortest palindrome you can find by performing this transformation.",
+    "example": "Example 1:\n\nInput: s = \"aacecaaa\"\nOutput: \"aaacecaaa\"\nExample 2:\n\nInput: s = \"abcd\"\nOutput: \"dcbabcd\"",
+    "level": "hard",
+    "solution": {
+      "content": "func shortestPalindrome(s string) string {\n\tif len(s) <= 1 {\n\t\treturn s\n\t}\n\n\ti := getIndex(s + \"#\" + reverse(s))\n\n\treturn reverse(s[i:]) + s\n}\n\nfunc reverse(s string) string {\n\tsize := len(s)\n\tbytes := make([]byte, size)\n\tfor i := 0; i < size; i++ {\n\t\tbytes[i] = s[size-1-i]\n\t}\n\n\treturn string(bytes)\n}\n\nfunc getIndex(s string) int {\n\tsize := len(s)\n\ttable := make([]int, size)\n\tklen, i := 0, 1\n\n\tfor i < size {\n\t\tif s[i] == s[klen] {\n\t\t\tklen++\n\t\t\ttable[i] = klen\n\t\t\ti++\n\t\t} else {\n\t\t\tif klen == 0 {\n\t\t\t\ttable[i] = 0\n\t\t\t\ti++\n\t\t\t} else {\n\t\t\t\tklen = table[klen-1]\n\t\t\t}\n\t\t}\n\t}\n\n\treturn table[len(s)-1]\n}"
+    }
   }
 ]
