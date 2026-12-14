@@ -3864,6 +3864,15 @@
     }
   },
   {
+    "title": "Basic Calculator II",
+    "body": "Given a string s which represents an expression, evaluate this expression and return its value. \n\nThe integer division should truncate toward zero.\n\nYou may assume that the given expression is always valid. All intermediate results will be in the range of [-231, 231 - 1].\n\nNote: You are not allowed to use any built-in function which evaluates strings as mathematical expressions, such as eval().",
+    "example": "Example 1:\n\nInput: s = \"3+2*2\"\nOutput: 7\nExample 2:\n\nInput: s = \" 3/2 \"\nOutput: 1\nExample 3:\n\nInput: s = \" 3+5 / 2 \"\nOutput: 5",
+    "level": "medium",
+    "solution": {
+      "content": "func calculate(s string) int {\n\tvar res, lastNum, currNum int\n\top := byte('+')\n\n\tfor i := 0; i < len(s); i++ {\n\t\tc := s[i]\n\n\t\tif c >= '0' && c <= '9' {\n\t\t\tcurrNum = currNum*10 + int(c-'0')\n\t\t}\n\n\t\tif (!isDigit(c) && c != ' ') || i == len(s)-1 {\n\t\t\tswitch op {\n\t\t\tcase '+':\n\t\t\t\tres += lastNum\n\t\t\t\tlastNum = currNum\n\t\t\tcase '-':\n\t\t\t\tres += lastNum\n\t\t\t\tlastNum = -currNum\n\t\t\tcase '*':\n\t\t\t\tlastNum *= currNum\n\t\t\tcase '/':\n\t\t\t\tlastNum /= currNum\n\t\t\t}\n\t\t\top = c\n\t\t\tcurrNum = 0\n\t\t}\n\t}\n\n\treturn res + lastNum\n}\n\nfunc isDigit(c byte) bool {\n\treturn c >= '0' && c <= '9'\n}"
+    }
+  },
+  {
     "title": "Combination Sum IV",
     "body": "Given an array of distinct integers nums and a target integer target, return the number of possible combinations that add up to target.\n\nThe test cases are generated so that the answer can fit in a 32-bit integer.",
     "example": "Given an array of distinct integers nums and a target integer target, return the number of possible combinations that add up to target.\n\nThe test cases are generated so that the answer can fit in a 32-bit integer.\n\n \n\nExample 1:\n\nInput: nums = [1,2,3], target = 4\nOutput: 7\nExplanation:\nThe possible combination ways are:\n(1, 1, 1, 1)\n(1, 1, 2)\n(1, 2, 1)\n(1, 3)\n(2, 1, 1)\n(2, 2)\n(3, 1)\nNote that different sequences are counted as different combinations.\nExample 2:\n\nInput: nums = [9], target = 3\nOutput: 0",
