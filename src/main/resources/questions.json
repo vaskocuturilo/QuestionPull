@@ -4150,5 +4150,14 @@
     "solution": {
       "content": "func shortestPalindrome(s string) string {\n\tif len(s) <= 1 {\n\t\treturn s\n\t}\n\n\ti := getIndex(s + \"#\" + reverse(s))\n\n\treturn reverse(s[i:]) + s\n}\n\nfunc reverse(s string) string {\n\tsize := len(s)\n\tbytes := make([]byte, size)\n\tfor i := 0; i < size; i++ {\n\t\tbytes[i] = s[size-1-i]\n\t}\n\n\treturn string(bytes)\n}\n\nfunc getIndex(s string) int {\n\tsize := len(s)\n\ttable := make([]int, size)\n\tklen, i := 0, 1\n\n\tfor i < size {\n\t\tif s[i] == s[klen] {\n\t\t\tklen++\n\t\t\ttable[i] = klen\n\t\t\ti++\n\t\t} else {\n\t\t\tif klen == 0 {\n\t\t\t\ttable[i] = 0\n\t\t\t\ti++\n\t\t\t} else {\n\t\t\t\tklen = table[klen-1]\n\t\t\t}\n\t\t}\n\t}\n\n\treturn table[len(s)-1]\n}"
     }
+  },
+  {
+    "title": "Remove Invalid Parentheses",
+    "body": "Given a string s that contains parentheses and letters, remove the minimum number of invalid parentheses to make the input string valid.\n\nReturn a list of unique strings that are valid with the minimum number of removals. You may return the answer in any order.",
+    "example": "Example 1:\n\nInput: s = \"()())()\"\nOutput: [\"(())()\",\"()()()\"]\nExample 2:\n\nInput: s = \"(a)())()\"\nOutput: [\"(a())()\",\"(a)()()\"]\nExample 3:\n\nInput: s = \")(\"\nOutput: [\"\"]",
+    "level": "hard",
+    "solution": {
+      "content": "func removeInvalidParentheses(s string) []string {\n\tvis := map[string]bool{}\n\tl, r, n := 0, 0, len(s)\n\tfor _, c := range s {\n\t\tif c == '(' {\n\t\t\tl++\n\t\t} else if c == ')' {\n\t\t\tif l > 0 {\n\t\t\t\tl--\n\t\t\t} else {\n\t\t\t\tr++\n\t\t\t}\n\t\t}\n\t}\n\tvar dfs func(i, l, r, lcnt, rcnt int, t string)\n\tdfs = func(i, l, r, lcnt, rcnt int, t string) {\n\t\tif i == n {\n\t\t\tif l == 0 && r == 0 {\n\t\t\t\tvis[t] = true\n\t\t\t}\n\t\t\treturn\n\t\t}\n\t\tif n-i < l+r || lcnt < rcnt {\n\t\t\treturn\n\t\t}\n\t\tif s[i] == '(' && l > 0 {\n\t\t\tdfs(i+1, l-1, r, lcnt, rcnt, t)\n\t\t}\n\t\tif s[i] == ')' && r > 0 {\n\t\t\tdfs(i+1, l, r-1, lcnt, rcnt, t)\n\t\t}\n\t\tx, y := 0, 0\n\t\tif s[i] == '(' {\n\t\t\tx = 1\n\t\t} else if s[i] == ')' {\n\t\t\ty = 1\n\t\t}\n\t\tdfs(i+1, l, r, lcnt+x, rcnt+y, t+string(s[i]))\n\t}\n\tdfs(0, l, r, 0, 0, \"\")\n\tans := make([]string, 0, len(vis))\n\tfor v := range vis {\n\t\tans = append(ans, v)\n\t}\n\treturn ans\n}"
+    }
   }
 ]
