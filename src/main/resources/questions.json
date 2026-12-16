@@ -4159,5 +4159,14 @@
     "solution": {
       "content": "func removeInvalidParentheses(s string) []string {\n\tvis := map[string]bool{}\n\tl, r, n := 0, 0, len(s)\n\tfor _, c := range s {\n\t\tif c == '(' {\n\t\t\tl++\n\t\t} else if c == ')' {\n\t\t\tif l > 0 {\n\t\t\t\tl--\n\t\t\t} else {\n\t\t\t\tr++\n\t\t\t}\n\t\t}\n\t}\n\tvar dfs func(i, l, r, lcnt, rcnt int, t string)\n\tdfs = func(i, l, r, lcnt, rcnt int, t string) {\n\t\tif i == n {\n\t\t\tif l == 0 && r == 0 {\n\t\t\t\tvis[t] = true\n\t\t\t}\n\t\t\treturn\n\t\t}\n\t\tif n-i < l+r || lcnt < rcnt {\n\t\t\treturn\n\t\t}\n\t\tif s[i] == '(' && l > 0 {\n\t\t\tdfs(i+1, l-1, r, lcnt, rcnt, t)\n\t\t}\n\t\tif s[i] == ')' && r > 0 {\n\t\t\tdfs(i+1, l, r-1, lcnt, rcnt, t)\n\t\t}\n\t\tx, y := 0, 0\n\t\tif s[i] == '(' {\n\t\t\tx = 1\n\t\t} else if s[i] == ')' {\n\t\t\ty = 1\n\t\t}\n\t\tdfs(i+1, l, r, lcnt+x, rcnt+y, t+string(s[i]))\n\t}\n\tdfs(0, l, r, 0, 0, \"\")\n\tans := make([]string, 0, len(vis))\n\tfor v := range vis {\n\t\tans = append(ans, v)\n\t}\n\treturn ans\n}"
     }
+  },
+  {
+    "title": "Integer to English Words",
+    "body": "Convert a non-negative integer num to its English words representation.\n\n",
+    "example": "Example 1:\n\nInput: num = 123\nOutput: \"One Hundred Twenty Three\"\nExample 2:\n\nInput: num = 12345\nOutput: \"Twelve Thousand Three Hundred Forty Five\"\nExample 3:\n\nInput: num = 1234567\nOutput: \"One Million Two Hundred Thirty Four Thousand Five Hundred Sixty Seven\"",
+    "level": "hard",
+    "solution": {
+      "content": "func numberToWords(num int) string {\n\tif num == 0 {\n\t\treturn \"Zero\"\n\t}\n\n\tlt20 := []string{\n\t\t\"\", \"One\", \"Two\", \"Three\", \"Four\", \"Five\", \"Six\", \"Seven\", \"Eight\",\n\t\t\"Nine\", \"Ten\", \"Eleven\", \"Twelve\", \"Thirteen\", \"Fourteen\", \"Fifteen\",\n\t\t\"Sixteen\", \"Seventeen\", \"Eighteen\", \"Nineteen\",\n\t}\n\ttens := []string{\n\t\t\"\", \"Ten\", \"Twenty\", \"Thirty\", \"Forty\", \"Fifty\",\n\t\t\"Sixty\", \"Seventy\", \"Eighty\", \"Ninety\",\n\t}\n\tthousands := []string{\"Billion\", \"Million\", \"Thousand\", \"\"}\n\n\tvar transfer func(int) string\n\ttransfer = func(num int) string {\n\t\tif num == 0 {\n\t\t\treturn \"\"\n\t\t}\n\t\tif num < 20 {\n\t\t\treturn lt20[num]\n\t\t}\n\t\tif num < 100 {\n\t\t\tif num%10 == 0 {\n\t\t\t\treturn tens[num/10]\n\t\t\t}\n\t\t\treturn tens[num/10] + \" \" + transfer(num%10)\n\t\t}\n\t\tif num%100 == 0 {\n\t\t\treturn lt20[num/100] + \" Hundred\"\n\t\t}\n\t\treturn lt20[num/100] + \" Hundred \" + transfer(num%100)\n\t}\n\n\tres := \"\"\n\tfor i, j := 1000000000, 0; i > 0; i, j = i/1000, j+1 {\n\t\tcur := num / i\n\t\tif cur == 0 {\n\t\t\tcontinue\n\t\t}\n\t\tif res != \"\" {\n\t\t\tres += \" \"\n\t\t}\n\t\tres += transfer(cur)\n\t\tif thousands[j] != \"\" {\n\t\t\tres += \" \" + thousands[j]\n\t\t}\n\t\tnum %= i\n\t}\n\treturn res\n}\n"
+    }
   }
 ]
