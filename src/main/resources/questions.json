@@ -4168,5 +4168,14 @@
     "solution": {
       "content": "func numberToWords(num int) string {\n\tif num == 0 {\n\t\treturn \"Zero\"\n\t}\n\n\tlt20 := []string{\n\t\t\"\", \"One\", \"Two\", \"Three\", \"Four\", \"Five\", \"Six\", \"Seven\", \"Eight\",\n\t\t\"Nine\", \"Ten\", \"Eleven\", \"Twelve\", \"Thirteen\", \"Fourteen\", \"Fifteen\",\n\t\t\"Sixteen\", \"Seventeen\", \"Eighteen\", \"Nineteen\",\n\t}\n\ttens := []string{\n\t\t\"\", \"Ten\", \"Twenty\", \"Thirty\", \"Forty\", \"Fifty\",\n\t\t\"Sixty\", \"Seventy\", \"Eighty\", \"Ninety\",\n\t}\n\tthousands := []string{\"Billion\", \"Million\", \"Thousand\", \"\"}\n\n\tvar transfer func(int) string\n\ttransfer = func(num int) string {\n\t\tif num == 0 {\n\t\t\treturn \"\"\n\t\t}\n\t\tif num < 20 {\n\t\t\treturn lt20[num]\n\t\t}\n\t\tif num < 100 {\n\t\t\tif num%10 == 0 {\n\t\t\t\treturn tens[num/10]\n\t\t\t}\n\t\t\treturn tens[num/10] + \" \" + transfer(num%10)\n\t\t}\n\t\tif num%100 == 0 {\n\t\t\treturn lt20[num/100] + \" Hundred\"\n\t\t}\n\t\treturn lt20[num/100] + \" Hundred \" + transfer(num%100)\n\t}\n\n\tres := \"\"\n\tfor i, j := 1000000000, 0; i > 0; i, j = i/1000, j+1 {\n\t\tcur := num / i\n\t\tif cur == 0 {\n\t\t\tcontinue\n\t\t}\n\t\tif res != \"\" {\n\t\t\tres += \" \"\n\t\t}\n\t\tres += transfer(cur)\n\t\tif thousands[j] != \"\" {\n\t\t\tres += \" \" + thousands[j]\n\t\t}\n\t\tnum %= i\n\t}\n\treturn res\n}\n"
     }
+  },
+  {
+    "title": "Distinct Subsequences",
+    "body": "Given two strings s and t, return the number of distinct subsequences of s which equals t.\n\nThe test cases are generated so that the answer fits on a 32-bit signed integer.",
+    "example": "Example 1:\n\nInput: s = \"rabbbit\", t = \"rabbit\"\nOutput: 3\nExplanation:\nAs shown below, there are 3 ways you can generate \"rabbit\" from s.\nrabbbit\nrabbbit\nrabbbit\nExample 2:\n\nInput: s = \"babgbag\", t = \"bag\"\nOutput: 5\nExplanation:\nAs shown below, there are 5 ways you can generate \"bag\" from s.\nbabgbag\nbabgbag\nbabgbag\nbabgbag\nbabgbag",
+    "level": "hard",
+    "solution": {
+      "content": "func numDistinct(s string, t string) int {\n\tm, n := len(s), len(t)\n\tf := make([][]int, m+1)\n\tfor i := range f {\n\t\tf[i] = make([]int, n+1)\n\t}\n\tfor i := 0; i <= m; i++ {\n\t\tf[i][0] = 1\n\t}\n\tfor i := 1; i <= m; i++ {\n\t\tfor j := 1; j <= n; j++ {\n\t\t\tf[i][j] = f[i-1][j]\n\t\t\tif s[i-1] == t[j-1] {\n\t\t\t\tf[i][j] += f[i-1][j-1]\n\t\t\t}\n\t\t}\n\t}\n\treturn f[m][n]\n}"
+    }
   }
 ]
