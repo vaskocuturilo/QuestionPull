@@ -4177,5 +4177,14 @@
     "solution": {
       "content": "func numDistinct(s string, t string) int {\n\tm, n := len(s), len(t)\n\tf := make([][]int, m+1)\n\tfor i := range f {\n\t\tf[i] = make([]int, n+1)\n\t}\n\tfor i := 0; i <= m; i++ {\n\t\tf[i][0] = 1\n\t}\n\tfor i := 1; i <= m; i++ {\n\t\tfor j := 1; j <= n; j++ {\n\t\t\tf[i][j] = f[i-1][j]\n\t\t\tif s[i-1] == t[j-1] {\n\t\t\t\tf[i][j] += f[i-1][j-1]\n\t\t\t}\n\t\t}\n\t}\n\treturn f[m][n]\n}"
     }
+  },
+  {
+    "title": "Word Break II",
+    "body": "Given a string s and a dictionary of strings wordDict, add spaces in s to construct a sentence where each word is a valid dictionary word. Return all such possible sentences in any order.\n\nNote that the same word in the dictionary may be reused multiple times in the segmentation.",
+    "example": "Example 1:\n\nInput: s = \"catsanddog\", wordDict = [\"cat\",\"cats\",\"and\",\"sand\",\"dog\"]\nOutput: [\"cats and dog\",\"cat sand dog\"]\nExample 2:\n\nInput: s = \"pineapplepenapple\", wordDict = [\"apple\",\"pen\",\"applepen\",\"pine\",\"pineapple\"]\nOutput: [\"pine apple pen apple\",\"pineapple pen apple\",\"pine applepen apple\"]\nExplanation: Note that you are allowed to reuse a dictionary word.\nExample 3:\n\nInput: s = \"catsandog\", wordDict = [\"cats\",\"dog\",\"sand\",\"and\",\"cat\"]\nOutput: []",
+    "level": "hard",
+    "solution": {
+      "content": "type Trie struct {\n\tchildren [26]*Trie\n\tisEnd    bool\n}\n\nfunc newTrie() *Trie {\n\treturn &Trie{}\n}\nfunc (this *Trie) insert(word string) {\n\tnode := this\n\tfor _, c := range word {\n\t\tc -= 'a'\n\t\tif node.children[c] == nil {\n\t\t\tnode.children[c] = newTrie()\n\t\t}\n\t\tnode = node.children[c]\n\t}\n\tnode.isEnd = true\n}\nfunc (this *Trie) search(word string) bool {\n\tnode := this\n\tfor _, c := range word {\n\t\tc -= 'a'\n\t\tif node.children[c] == nil {\n\t\t\treturn false\n\t\t}\n\t\tnode = node.children[c]\n\t}\n\treturn node.isEnd\n}\n\nfunc wordBreak(s string, wordDict []string) []string {\n\ttrie := newTrie()\n\tfor _, w := range wordDict {\n\t\ttrie.insert(w)\n\t}\n\tvar dfs func(string) [][]string\n\tdfs = func(s string) [][]string {\n\t\tres := [][]string{}\n\t\tif len(s) == 0 {\n\t\t\tres = append(res, []string{})\n\t\t\treturn res\n\t\t}\n\t\tfor i := 1; i <= len(s); i++ {\n\t\t\tif trie.search(s[:i]) {\n\t\t\t\tfor _, v := range dfs(s[i:]) {\n\t\t\t\t\tv = append([]string{s[:i]}, v...)\n\t\t\t\t\tres = append(res, v)\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn res\n\t}\n\tres := dfs(s)\n\tans := []string{}\n\tfor _, v := range res {\n\t\tans = append(ans, strings.Join(v, \" \"))\n\t}\n\treturn ans\n}"
+    }
   }
 ]
