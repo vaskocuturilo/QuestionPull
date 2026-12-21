@@ -3882,6 +3882,15 @@
     }
   },
   {
+    "title": "Find All Anagrams in a String",
+    "body": "Given two strings s and p, return an array of all the start indices of p's anagrams in s. You may return the answer in any order.\n\n",
+    "example": "Example 1:\n\nInput: s = \"cbaebabacd\", p = \"abc\"\nOutput: [0,6]\nExplanation:\nThe substring with start index = 0 is \"cba\", which is an anagram of \"abc\".\nThe substring with start index = 6 is \"bac\", which is an anagram of \"abc\".\nExample 2:\n\nInput: s = \"abab\", p = \"ab\"\nOutput: [0,1,2]\nExplanation:\nThe substring with start index = 0 is \"ab\", which is an anagram of \"ab\".\nThe substring with start index = 1 is \"ba\", which is an anagram of \"ab\".\nThe substring with start index = 2 is \"ab\", which is an anagram of \"ab\".",
+    "level": "medium",
+    "solution": {
+      "content": "func findAnagrams(s string, p string) []int {\n\tif len(s) < len(p) {\n\t\treturn nil\n\t}\n\tvar target, win [26]int\n\tfor i := 0; i < len(p); i++ {\n\t\ttarget[p[i]-'a']++\n\t\twin[s[i]-'a']++\n\t}\n\tvar out []int\n\tif target == win {\n\t\tout = append(out, 0)\n\t}\n\tfor i := len(p); i < len(s); i++ {\n\t\twin[s[i]-'a']++\n\t\twin[s[i-len(p)]-'a']--\n\t\tif target == win {\n\t\t\tout = append(out, i-len(p)+1)\n\t\t}\n\t}\n\treturn out\n}"
+    }
+  },
+  {
     "title": "Top K Frequent Elements",
     "body": "Given an integer array and an integer k, return the k most frequent elements. Optimize for time complexity better than O(n log n)",
     "example": "Input: nums = [1,1,1,2,2,3], k = 2, Output: [1,2]",
