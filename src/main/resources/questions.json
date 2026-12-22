@@ -3891,6 +3891,15 @@
     }
   },
   {
+    "title": "4Sum II",
+    "body": "Given four integer arrays nums1, nums2, nums3, and nums4 all of length n, return the number of tuples (i, j, k, l) such that:\n\n0 <= i, j, k, l < n\nnums1[i] + nums2[j] + nums3[k] + nums4[l] == 0",
+    "example": "Example 1:\n\nInput: nums1 = [1,2], nums2 = [-2,-1], nums3 = [-1,2], nums4 = [0,2]\nOutput: 2\nExplanation:\nThe two tuples are:\n1. (0, 0, 0, 1) -> nums1[0] + nums2[0] + nums3[0] + nums4[1] = 1 + (-2) + (-1) + 2 = 0\n2. (1, 1, 0, 0) -> nums1[1] + nums2[1] + nums3[0] + nums4[0] = 2 + (-1) + (-1) + 0 = 0\nExample 2:\n\nInput: nums1 = [0], nums2 = [0], nums3 = [0], nums4 = [0]\nOutput: 1",
+    "level": "medium",
+    "solution": {
+      "content": "func fourSumCount(nums1 []int, nums2 []int, nums3 []int, nums4 []int) int {\n\tres := 0\n\n\tcnt := make(map[int]int)\n\n\tfor _, i := range nums1 {\n\t\tfor _, j := range nums2 {\n\t\t\tcnt[i+j]++\n\t\t}\n\t}\n\n\tfor _, k := range nums3 {\n\t\tfor _, f := range nums4 {\n\t\t\tres += cnt[-(k + f)]\n\t\t}\n\t}\n\n\treturn res\n}"
+    }
+  },
+  {
     "title": "Top K Frequent Elements",
     "body": "Given an integer array and an integer k, return the k most frequent elements. Optimize for time complexity better than O(n log n)",
     "example": "Input: nums = [1,1,1,2,2,3], k = 2, Output: [1,2]",
