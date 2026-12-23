@@ -3900,6 +3900,15 @@
     }
   },
   {
+    "title": "Contiguous Array",
+    "body": "Given a binary array nums, return the maximum length of a contiguous subarray with an equal number of 0 and 1.\n\n",
+    "example": "Example 1:\n\nInput: nums = [0,1]\nOutput: 2\nExplanation: [0, 1] is the longest contiguous subarray with an equal number of 0 and 1.\nExample 2:\n\nInput: nums = [0,1,0]\nOutput: 2\nExplanation: [0, 1] (or [1, 0]) is a longest contiguous subarray with equal number of 0 and 1.\nExample 3:\n\nInput: nums = [0,1,1,1,1,1,0,0,0]\nOutput: 6\nExplanation: [1,1,1,0,0,0] is the longest contiguous subarray with equal number of 0 and 1.\n",
+    "level": "medium",
+    "solution": {
+      "content": "func findMaxLength(nums []int) int {\n\tprefix := map[int]int{0: -1}\n\tsum := 0\n\tmaxLen := 0\n\n\tfor i, v := range nums {\n\t\tif v == 0 {\n\t\t\tsum--\n\t\t} else {\n\t\t\tsum++\n\t\t}\n\n\t\tif prev, ok := prefix[sum]; ok {\n\t\t\tif length := i - prev; length > maxLen {\n\t\t\t\tmaxLen = length\n\t\t\t}\n\t\t} else {\n\t\t\tprefix[sum] = i\n\t\t}\n\t}\n\treturn maxLen\n}"
+    }
+  },
+  {
     "title": "Top K Frequent Elements",
     "body": "Given an integer array and an integer k, return the k most frequent elements. Optimize for time complexity better than O(n log n)",
     "example": "Input: nums = [1,1,1,2,2,3], k = 2, Output: [1,2]",
