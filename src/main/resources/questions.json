@@ -3909,6 +3909,15 @@
     }
   },
   {
+    "title": "Top K Frequent Words",
+    "body": "Given an array of strings words and an integer k, return the k most frequent strings.\n\nReturn the answer sorted by the frequency from highest to lowest. Sort the words with the same frequency by their lexicographical order.",
+    "example": "Example 1:\n\nInput: words = [\"i\",\"love\",\"leetcode\",\"i\",\"love\",\"coding\"], k = 2\nOutput: [\"i\",\"love\"]\nExplanation: \"i\" and \"love\" are the two most frequent words.\nNote that \"i\" comes before \"love\" due to a lower alphabetical order.\nExample 2:\n\nInput: words = [\"the\",\"day\",\"is\",\"sunny\",\"the\",\"the\",\"the\",\"sunny\",\"is\",\"is\"], k = 4\nOutput: [\"the\",\"is\",\"sunny\",\"day\"]\nExplanation: \"the\", \"is\", \"sunny\" and \"day\" are the four most frequent words, with the number of occurrence being 4, 3, 2 and 1 respectively.",
+    "level": "medium",
+    "solution": {
+      "content": "func topKFrequent(words []string, k int) []string {\n\tvar result []string\n\n\tcnt := map[string]int{}\n\tfor _, w := range words {\n\t\tcnt[w]++\n\t}\n\tfor w := range cnt {\n\t\tresult = append(result, w)\n\t}\n\tsort.Slice(result, func(i, j int) bool {\n\t\ta, b := result[i], result[j]\n\n\t\treturn cnt[a] > cnt[b] || cnt[a] == cnt[b] && a < b\n\t})\n\n\treturn result[:k]\n}"
+    }
+  },
+  {
     "title": "Top K Frequent Elements",
     "body": "Given an integer array and an integer k, return the k most frequent elements. Optimize for time complexity better than O(n log n)",
     "example": "Input: nums = [1,1,1,2,2,3], k = 2, Output: [1,2]",
