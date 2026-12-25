@@ -3918,6 +3918,15 @@
     }
   },
   {
+    "title": "Longest Repeating Character Replacement",
+    "body": "You are given a string s and an integer k. You can choose any character of the string and change it to any other uppercase English character. You can perform this operation at most k times.\n\nReturn the length of the longest substring containing the same letter you can get after performing the above operations.",
+    "example": "Example 1:\n\nInput: s = \"ABAB\", k = 2\nOutput: 4\nExplanation: Replace the two 'A's with two 'B's or vice versa.\nExample 2:\n\nInput: s = \"AABABBA\", k = 1\nOutput: 4\nExplanation: Replace the one 'A' in the middle with 'B' and form \"AABBBBA\".\nThe substring \"BBBB\" has the longest repeating letters, which is 4.\nThere may exists other ways to achieve this answer too.",
+    "level": "medium",
+    "solution": {
+      "content": "func characterReplacement(s string, k int) int {\n\tcnt := [26]int{}\n\tl, mx := 0, 0\n\tfor r, c := range s {\n\t\tcnt[c-'A']++\n\t\tmx = max(mx, cnt[c-'A'])\n\t\tif r-l+1-mx > k {\n\t\t\tcnt[s[l]-'A']--\n\t\t\tl++\n\t\t}\n\t}\n\treturn len(s) - l\n}"
+    }
+  },
+  {
     "title": "Top K Frequent Elements",
     "body": "Given an integer array and an integer k, return the k most frequent elements. Optimize for time complexity better than O(n log n)",
     "example": "Input: nums = [1,1,1,2,2,3], k = 2, Output: [1,2]",
