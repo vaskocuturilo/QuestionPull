@@ -3927,6 +3927,15 @@
     }
   },
   {
+    "title": "Replace Words",
+    "body": "In English, we have a concept called root, which can be followed by some other word to form another longer word - let's call this word derivative. For example, when the root \"help\" is followed by the word \"ful\", we can form a derivative \"helpful\".\n\nGiven a dictionary consisting of many roots and a sentence consisting of words separated by spaces, replace all the derivatives in the sentence with the root forming it. If a derivative can be replaced by more than one root, replace it with the root that has the shortest length.\n\nReturn the sentence after the replacement.",
+    "example": "Example 1:\n\nInput: dictionary = [\"cat\",\"bat\",\"rat\"], sentence = \"the cattle was rattled by the battery\"\nOutput: \"the cat was rat by the bat\"\nExample 2:\n\nInput: dictionary = [\"a\",\"b\",\"c\"], sentence = \"aadsfasf absbs bbab cadsfafs\"\nOutput: \"a a b c\"\n",
+    "level": "medium",
+    "solution": {
+      "content": "type Trie struct {\n\tchildren [26]*Trie\n\tisEnd    bool\n}\n\nfunc (t *Trie) insert(w string) {\n\tnode := t\n\tfor _, c := range w {\n\t\tidx := c - 'a'\n\t\tif node.children[idx] == nil {\n\t\t\tnode.children[idx] = &Trie{}\n\t\t}\n\t\tnode = node.children[idx]\n\t}\n\tnode.isEnd = true\n}\n\nfunc (t *Trie) search(w string) string {\n\tnode := t\n\tfor i, c := range w {\n\t\tidx := c - 'a'\n\t\tif node.children[idx] == nil {\n\t\t\treturn w\n\t\t}\n\t\tnode = node.children[idx]\n\t\tif node.isEnd {\n\t\t\treturn w[:i+1]\n\t\t}\n\t}\n\treturn w\n}\n\nfunc replaceWords(dictionary []string, sentence string) string {\n\ttrie := &Trie{}\n\tfor _, w := range dictionary {\n\t\ttrie.insert(w)\n\t}\n\n\twords := strings.Split(sentence, \" \")\n\tfor i, w := range words {\n\t\twords[i] = trie.search(w)\n\t}\n\treturn strings.Join(words, \" \")\n}"
+    }
+  },
+  {
     "title": "Top K Frequent Elements",
     "body": "Given an integer array and an integer k, return the k most frequent elements. Optimize for time complexity better than O(n log n)",
     "example": "Input: nums = [1,1,1,2,2,3], k = 2, Output: [1,2]",
