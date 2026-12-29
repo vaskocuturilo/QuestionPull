@@ -3936,6 +3936,15 @@
     }
   },
   {
+    "title": "Sort Characters By Frequency",
+    "body": "Given a string s, sort it in decreasing order based on the frequency of the characters. The frequency of a character is the number of times it appears in the string.\n\nReturn the sorted string. If there are multiple answers, return any of them.",
+    "example": "Example 1:\n\nInput: s = \"tree\"\nOutput: \"eert\"\nExplanation: 'e' appears twice while 'r' and 't' both appear once.\nSo 'e' must appear before both 'r' and 't'. Therefore \"eetr\" is also a valid answer.\nExample 2:\n\nInput: s = \"cccaaa\"\nOutput: \"aaaccc\"\nExplanation: Both 'c' and 'a' appear three times, so both \"cccaaa\" and \"aaaccc\" are valid answers.\nNote that \"cacaca\" is incorrect, as the same characters must be together.\nExample 3:\n\nInput: s = \"Aabb\"\nOutput: \"bbAa\"\nExplanation: \"bbaA\" is also a valid answer, but \"Aabb\" is incorrect.\nNote that 'A' and 'a' are treated as two different characters.",
+    "level": "medium",
+    "solution": {
+      "content": "func frequencySort(s string) string {\n\tfrequency := make([]int, 255)\n\n\tfor i := 0; i < len(s); i++ {\n\t\tfrequency[s[i]]++\n\t}\n\n\tb := []byte(s)\n\t\n\tsort.Slice(b, func(i, j int) bool {\n\t\tif frequency[b[i]] == frequency[b[j]] {\n\t\t\treturn b[i] > b[j]\n\t\t}\n\t\treturn frequency[b[i]] > frequency[b[j]]\n\t})\n\treturn string(b)\n}"
+    }
+  },
+  {
     "title": "Top K Frequent Elements",
     "body": "Given an integer array and an integer k, return the k most frequent elements. Optimize for time complexity better than O(n log n)",
     "example": "Input: nums = [1,1,1,2,2,3], k = 2, Output: [1,2]",
