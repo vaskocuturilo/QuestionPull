@@ -3945,6 +3945,15 @@
     }
   },
   {
+    "title": "Custom Sort String",
+    "body": "You are given two strings order and s. All the characters of order are unique and were sorted in some custom order previously.\n\nPermute the characters of s so that they match the order that order was sorted. More specifically, if a character x occurs before a character y in order, then x should occur before y in the permuted string.\n\nReturn any permutation of s that satisfies this property.",
+    "example": "Example 1:\n\nInput: order = \"cba\", s = \"abcd\"\n\nOutput: \"cbad\"\n\nExplanation: \"a\", \"b\", \"c\" appear in order, so the order of \"a\", \"b\", \"c\" should be \"c\", \"b\", and \"a\".\n\nSince \"d\" does not appear in order, it can be at any position in the returned string. \"dcba\", \"cdba\", \"cbda\" are also valid outputs.\n\nExample 2:\n\nInput: order = \"bcafg\", s = \"abcd\"\n\nOutput: \"bcad\"\n\nExplanation: The characters \"b\", \"c\", and \"a\" from order dictate the order for the characters in s. The character \"d\" in s does not appear in order, so its position is flexible.\n\nFollowing the order of appearance in order, \"b\", \"c\", and \"a\" from s should be arranged as \"b\", \"c\", \"a\". \"d\" can be placed at any position since it's not in order. The output \"bcad\" correctly follows this rule. Other arrangements like \"dbca\" or \"bcda\" would also be valid, as long as \"b\", \"c\", \"a\" maintain their order.\n\n",
+    "level": "medium",
+    "solution": {
+      "content": "func customSortString(order string, s string) string {\n    var freq [26]int\n    for i := 0; i < len(s); i++ {\n        freq[s[i]-'a']++\n    }\n\n    res := make([]byte, 0, len(s))\n    \n    for i := 0; i < len(order); i++ {\n        idx := order[i] - 'a'\n        for freq[idx] > 0 {\n            res = append(res, order[i])\n            freq[idx]--\n        }\n    }\n\n    for i := 0; i < 26; i++ {\n        for freq[i] > 0 {\n            res = append(res, byte('a'+i))\n            freq[i]--\n        }\n    }\n\n    return string(res)\n}"
+    }
+  },
+  {
     "title": "Top K Frequent Elements",
     "body": "Given an integer array and an integer k, return the k most frequent elements. Optimize for time complexity better than O(n log n)",
     "example": "Input: nums = [1,1,1,2,2,3], k = 2, Output: [1,2]",
